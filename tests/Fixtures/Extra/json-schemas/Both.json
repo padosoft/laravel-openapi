@@ -1,0 +1,7 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://openapi.invalid/extra/Both.json",
+    "$ref": "#/$defs/base",
+    "properties": { "next": { "$ref": "Both.json" } },
+    "$defs": { "base": { "type": "object", "properties": { "next": { "$ref": "Both.json" } } } }
+}

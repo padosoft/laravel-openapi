@@ -1,0 +1,92 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://openapi.invalid/extra/Tree.json",
+    "type": "object",
+    "properties": {
+        "next": {
+            "$ref": "Tree.json"
+        },
+        "node": {
+            "$ref": "#/$defs/node"
+        },
+        "blocks": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/block"
+            }
+        }
+    },
+    "additionalProperties": false,
+    "$defs": {
+        "node": {
+            "anyOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": {
+                            "const": "a"
+                        },
+                        "child": {
+                            "$ref": "#/$defs/node"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": {
+                            "const": "b"
+                        },
+                        "child": {
+                            "$ref": "#/$defs/node"
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "block": {
+            "anyOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": {
+                            "type": "string",
+                            "const": "paragraph"
+                        },
+                        "text": {
+                            "type": "string",
+                            "maxLength": 100
+                        }
+                    },
+                    "required": [
+                        "kind",
+                        "text"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": {
+                            "type": "string",
+                            "const": "group"
+                        },
+                        "children": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/$defs/block"
+                            }
+                        }
+                    },
+                    "required": [
+                        "kind",
+                        "children"
+                    ],
+                    "additionalProperties": false
+                }
+            ]
+        }
+    }
+}

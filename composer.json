@@ -1,0 +1,49 @@
+{
+  "name": "padosoft/laravel-openapi",
+  "description": "Serve an API in Laravel that was defined in TypeScript with @padosoft/openapi.",
+  "keywords": ["laravel", "openapi", "json-schema", "problem-details", "idempotency"],
+  "homepage": "https://github.com/padosoft/laravel-openapi",
+  "license": "MIT",
+  "type": "library",
+  "require": {
+    "php": "^8.3",
+    "ext-curl": "*",
+    "ext-json": "*",
+    "ext-mbstring": "*",
+    "ext-sodium": "*",
+    "guzzlehttp/guzzle": "^7.8.2|^8.0",
+    "guzzlehttp/psr7": "^2.4|^3.0",
+    "illuminate/auth": "^12.0|^13.0",
+    "illuminate/console": "^12.0|^13.0",
+    "illuminate/contracts": "^12.0|^13.0",
+    "illuminate/database": "^12.0|^13.0",
+    "illuminate/http": "^12.0|^13.0",
+    "illuminate/routing": "^12.0|^13.0",
+    "illuminate/support": "^12.0|^13.0",
+    "illuminate/validation": "^12.0|^13.0",
+    "opis/json-schema": "^2.6.2",
+    "psr/log": "^3.0",
+    "ramsey/uuid": "^4.7"
+  },
+  "require-dev": {
+    "larastan/larastan": "^3.0",
+    "laravel/pint": "^1.18",
+    "orchestra/testbench": "^10.0|^11.0",
+    "pestphp/pest": "^3.0|^4.0|^5.0",
+    "pestphp/pest-plugin-arch": "^3.0|^4.0|^5.0",
+    "pestphp/pest-plugin-laravel": "^3.0|^4.0|^5.0"
+  },
+  "autoload": { "psr-4": { "Padosoft\\OpenApi\\": "src/" } },
+  "autoload-dev": { "psr-4": { "Padosoft\\OpenApi\\Tests\\": "tests/" } },
+  "scripts": {
+    "test": "pest",
+    "analyse": "phpstan analyse --memory-limit=1G",
+    "format": "pint",
+    "format:check": "pint --test",
+    "check": ["@format:check", "@analyse", "@test"]
+  },
+  "extra": { "laravel": { "providers": ["Padosoft\\OpenApi\\OpenApiServiceProvider"] } },
+  "config": { "sort-packages": true, "allow-plugins": { "pestphp/pest-plugin": true } },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
