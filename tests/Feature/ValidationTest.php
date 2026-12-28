@@ -129,6 +129,7 @@ final class ValidationTest extends TestCase
             ->assertStatus(415)->assertHeader('Accept-Patch', 'application/merge-patch+json, application/json');
         $this->assertSame(['/body' => 'required'], $this->issues($this->raw('POST', '/v1/books', '')));
         $this->assertSame(['/body' => 'unknown_field'], $this->issues($this->raw('GET', '/v1/books', '{"a":1}')));
+        $this->getJson('/v1/books')->assertOk();
 
         config(['openapi.max_body_bytes' => 10]);
         $this->raw('POST', '/v1/books', '{"title":"long enough"}')->assertStatus(413)->assertJsonPath('code', 'payload_too_large');
