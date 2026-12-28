@@ -39,6 +39,9 @@ The inbox and the outbox must be on the same database connection as your busines
 
 Requires `ext-sodium` and, to send or to fetch a JWK Set, `ext-curl`.
 
+An application that neither sends nor receives events sets `openapi-events.database.migrations` to
+`false`, and gets none of the tables.
+
 ## Keys
 
 ```php

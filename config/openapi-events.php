@@ -5,7 +5,11 @@ declare(strict_types=1);
 return [
     // Null means the default connection. The outbox and the inbox must be on the connection
     // your business tables are on, or the "both or neither" guarantees do not hold.
-    'database' => ['connection' => env('OPENAPI_EVENTS_DB_CONNECTION')],
+    'database' => [
+        'connection' => env('OPENAPI_EVENTS_DB_CONNECTION'),
+        // Create the tables. Set false when the application neither sends nor receives events.
+        'migrations' => true,
+    ],
 
     // The default "source" of events built with EventFactory, e.g. "urn:padosoft:product:x".
     'source' => env('OPENAPI_EVENTS_SOURCE'),

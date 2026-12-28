@@ -139,7 +139,10 @@ final class EventsServiceProvider extends ServiceProvider
     public function boot(Router $router): void
     {
         $router->aliasMiddleware('openapi.webhook', ReceiveWebhook::class);
-        $this->loadMigrationsFrom(self::MIGRATIONS);
+
+        if ($this->app->make(Repository::class)->get('openapi-events.database.migrations') !== false) {
+            $this->loadMigrationsFrom(self::MIGRATIONS);
+        }
 
         if ($this->app->runningInConsole()) {
             $this->commands([RelayCommand::class, PruneCommand::class]);

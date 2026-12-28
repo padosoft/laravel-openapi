@@ -128,7 +128,8 @@ final class ValidateInput implements Step
         }
 
         if ($endpoint->bodySchema === null) {
-            return [true, trim($content)];
+            // Laravel's own test helpers (`getJson`, `deleteJson`) send `[]` when there is no data.
+            return trim($content) === '[]' ? [false, null] : [true, trim($content)];
         }
 
         if (! $this->accepts($endpoint->contentTypes, (string) $request->headers->get('Content-Type'))) {
